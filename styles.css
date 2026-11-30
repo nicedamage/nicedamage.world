@@ -1641,7 +1641,6 @@ html, body {
   .booking-body {
     margin: 0 !important;
     height: 94.3vh !important;
-    border: rgb(243, 81, 255) ridge 17px !important;
   }
 
   #zines-window {
@@ -1651,14 +1650,14 @@ html, body {
     transform: none !important;
     top: 0 !important;
     width: 100vw !important;
-    height: 94vh !important;
+    height: 100vh;
     z-index: 99999 !important;
-
   }
 
   .zine-body {
-
+    height: 94vh !important;
   }
+
 
 /* MAKE THE FLASH WINDOW FULL SCREEN */
 #flash-window {
