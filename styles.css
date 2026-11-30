@@ -1630,7 +1630,7 @@ html, body {
     transform: none !important;
     top: 0 !important;
     width: 100vw !important;
-    height: 100vh !important;
+    height: 94dvh !important;
     z-index: 99999 !important;
   }
 
@@ -1640,7 +1640,7 @@ html, body {
 
   .booking-body {
     margin: 0 !important;
-    height: 94.3vh !important;
+    height: 94dvh !important;
   }
 
   #zines-window {
@@ -1650,7 +1650,7 @@ html, body {
     transform: none !important;
     top: 0 !important;
     width: 100vw !important;
-    height: 100dvh;
+    height: 94dvh;
     z-index: 99999 !important;
   }
 
@@ -1666,7 +1666,7 @@ html, body {
   right: 0 !important;
   bottom: 0 !important;
   width: 100vw !important;
-  height: 100dvh !important;
+  height: 94dvh !important;
   transform: none !important;
   background: #c0c0c0f3;
 }
@@ -1682,7 +1682,7 @@ html, body {
   position: absolute;
   left: 0;
   width: 100%;
-  height: calc(100vh - 45px);
+  height: 94dvh;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
