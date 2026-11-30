@@ -1650,12 +1650,12 @@ html, body {
     transform: none !important;
     top: 0 !important;
     width: 100vw !important;
-    height: 100vh;
+    height: 100dvh;
     z-index: 99999 !important;
   }
 
   .zine-body {
-    height: 94vh !important;
+    height: 100dvh !important;
   }
 
 
@@ -1666,7 +1666,7 @@ html, body {
   right: 0 !important;
   bottom: 0 !important;
   width: 100vw !important;
-  height: 100vh !important;
+  height: 100dvh !important;
   transform: none !important;
   background: #c0c0c0f3;
 }
