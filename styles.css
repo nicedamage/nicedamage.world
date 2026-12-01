@@ -1158,7 +1158,7 @@ text-shadow: 0 0 2px rgba(0, 0, 0, 0.478);
   position: fixed;
   font-size: 22px;
   top: 120px;
-  left: 350px;
+  left: 200px;
   height: 70vh;
   width: 48vw;
   color: #000000;
@@ -1294,9 +1294,13 @@ text-shadow: 0 0 2px rgba(0, 0, 0, 0.478);
     height: calc(78vh - 45px); 
     overflow-x: hidden; 
     overflow-y: auto; 
-    background: #c0c0c0f3;
-    border-radius: 0 0 10px 10px; 
+    background-color: rgb(247, 247, 247);
+    border-radius: 0px;
     box-sizing: border-box; 
+  }
+
+  .flash-body  img {
+    width: 100%; 
   }
 
     .flash-item {
@@ -1588,7 +1592,7 @@ html, body {
     transform: none !important;
     top: 0 !important;
     width: 100vw !important;
-    height: 100vh !important;
+    height: 94vh !important;
   }
 
 

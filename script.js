@@ -105,8 +105,14 @@ if (msgBoard) {
   // ===========
 
   const playlist = [
-    { title: "Aphex Twin – Windowlicker", src: "windowlicker.mp3" },
-    { title: "Plush Managements Inc. - Mr. Mailman feat. Bea", src: "mr-mailman-feat-bea.mp3" }
+    { title: "Aphex Twin – Windowlicker", src: "playlist/windowlicker.mp3" },
+    { title: "Plush Managements Inc. - Mr. Mailman feat. Bea", src: "playlist/mr-mailman-feat-bea.mp3" },
+    { title: "SEES00000 - T00STEP", src: "playlist/t00step.mp3"},
+    { title: "smerz - feisty", src: "playlist/feisty.mp3"},
+    { title: "ms ray & nourished by time - miss you", src: "playlist/miss-you.mp3"},
+    { title: "yung lean - agony", src: "playlist/agony.mp3"},
+    { title: "vegyn - debold", src: "playlist/debold.mp3" }
+
   ];
 
   let currentTrack = 0;
