@@ -470,7 +470,25 @@ bookingWindow.classList.add('minimized');
     flashClose.addEventListener("click", () => {
       flashWindow.classList.add("minimized");
     });
+
+    
   }
+
+  
+// FLASH BOOKING BUTTON
+
+const flashBook = document.getElementById("flash-book");
+
+if (flashBook && bookingWindow) {
+  flashBook.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    // Keep flash window open underneath
+    // Open booking window above it
+    bookingWindow.classList.remove("minimized");
+  });
+}
 
   
 
@@ -673,4 +691,69 @@ if (enterButton && landing && site) {
   });
 
 }
+
+
+// NEWSLETTER WINDOW
+
+const newsletterWindow = document.getElementById("newsletter-window");
+const newsletterHandle = document.getElementById("newsletter-handle");
+const newsletterDesktop = document.getElementById("newsletter-desktop");
+const newsletterMobile = document.getElementById("newsletter-mobile");
+
+const newsletterBreakpoint = window.matchMedia("(max-width: 1024px)");
+
+// Move newsletter between desktop and mobile
+
+function moveNewsletter() {
+  if (newsletterBreakpoint.matches) {
+    newsletterMobile.appendChild(newsletterWindow);
+  } else {
+    newsletterDesktop.appendChild(newsletterWindow);
+  }
+}
+
+moveNewsletter();
+
+newsletterBreakpoint.addEventListener("change", moveNewsletter);
+
+// Draggable newsletter window
+
+let newsletterDragging = false;
+let newsletterOffsetX = 0;
+let newsletterOffsetY = 0;
+
+newsletterHandle.addEventListener("pointerdown", (e) => {
+  if (newsletterBreakpoint.matches || e.button !== 0) return;
+
+  const rect = newsletterWindow.getBoundingClientRect();
+
+  newsletterDragging = true;
+
+  newsletterOffsetX = e.clientX - rect.left;
+  newsletterOffsetY = e.clientY - rect.top;
+
+  newsletterHandle.setPointerCapture(e.pointerId);
+});
+
+newsletterHandle.addEventListener("pointermove", (e) => {
+  if (!newsletterDragging) return;
+
+  const maxX = Math.max(0, window.innerWidth - newsletterWindow.offsetWidth);
+  const maxY = Math.max(0, window.innerHeight - newsletterWindow.offsetHeight);
+
+  const x = Math.max(0, Math.min(e.clientX - newsletterOffsetX, maxX));
+  const y = Math.max(0, Math.min(e.clientY - newsletterOffsetY, maxY));
+
+  newsletterWindow.style.left = x + "px";
+  newsletterWindow.style.top = y + "px";
+  newsletterWindow.style.right = "auto";
+});
+
+newsletterHandle.addEventListener("pointerup", () => {
+  newsletterDragging = false;
+});
+
+newsletterHandle.addEventListener("pointercancel", () => {
+  newsletterDragging = false;
+});
 

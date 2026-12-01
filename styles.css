@@ -87,6 +87,31 @@ main {
   
 }
 
+.book-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100001;
+  margin: 0;
+  padding: 12px 24px;
+  background: #c0c0c0cf;
+  color: black;
+  border: 3px outset white;
+  font-family: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.book-button:hover {
+  background: rgb(255, 106, 228);
+  color: white;
+  box-shadow: 0 0 12px hotpink;
+}
+
+
 .page-scroll::-webkit-scrollbar {
   width: 10px;
 }
@@ -109,6 +134,130 @@ main {
     border:  rgb(255, 102, 0) 12px groove;
     text-shadow: 0 0 11px #ec83ff;
 }
+
+
+/* NEWSLETTER SUBSCRIPTION */
+
+.newsletter-subscribe {
+  position: fixed;
+  top: 20%;
+  left: auto;
+  right: 33%;
+  width: 220px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #c0c0c0;
+  border: 1px outset rgb(136, 136, 136);
+  text-align: center;
+  color: black;
+  text-shadow: 0 0 10px #daff23;
+  z-index: 999;
+  border-radius: 10px;
+}
+
+#newsletter-handle {
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.768),
+    rgb(200, 104, 255)
+  );
+  color: rgba(0, 0, 0, 0.805);
+  padding: 5px 8px;
+  font-size: 13px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-family: bianzhidai_nobg pearl ;
+  gap: 6px;
+
+    border: 1px rgba(0,0,0,0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.6),
+      0 3px 8px rgba(0,0,0,0.35);
+
+    z-index: 1;
+    position: relative;
+    border-radius: 10px 10px 0 0;
+    flex: 0 0 auto;
+    text-shadow: none;
+}
+
+
+
+#newsletter-handle:active {
+  cursor: grabbing;
+}
+
+.newsletter-move {
+  font-size: 18px;
+  line-height: 1;
+}
+
+
+.newsletter-content {
+  padding: 15px;
+}
+
+#newsletter-mobile {
+  display: none;
+}
+
+.newsletter-subscribe h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.newsletter-subscribe p {
+  font-size: 12px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.embeddable-buttondown-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.embeddable-buttondown-form input[type="email"] {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  background: rgb(215, 201, 235);
+  color: black;
+  border: 3px inset white;
+  font-family: inherit;
+  font-size: 12px;
+  user-select: text;
+}
+
+.embeddable-buttondown-form button {
+  padding: 6px 12px;
+  background: rgb(90, 255, 247);
+  color: black;
+  border: 1px outset white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 2px;
+border: 2px rgba(40, 39, 45, 0.629) outset;
+}
+
+.embeddable-buttondown-form button:hover {
+  background-color: blue;
+  box-shadow: intset white;
+  color: white;
+
+}
+
+
 
 
 .gif-rail {
@@ -205,7 +354,7 @@ nav{
 .heart-beat {
   position: absolute; 
   scale: 50%; 
-  transform: translatex(-20px) translatey(-75px);
+  transform: translatex(90px) translatey(-130px);
 }
 
 /* Lists - remove bullets */
@@ -327,7 +476,7 @@ flex: 0 0 auto;
 content: "";
 position: absolute;
 inset: -30%;
-background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.5), transparent 55%);
+background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.414), transparent 45%);
 animation: wmpBubble 4s ease-in-out infinite;
 opacity: 0.7;
 pointer-events: none;
@@ -1163,6 +1312,7 @@ text-shadow: 0 0 2px rgba(0, 0, 0, 0.478);
   width: 48vw;
   color: #000000;
   border-radius: 10px;
+  border: 2px outset grey;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
   transition: opacity 0.3s ease;
   z-index: 999999;
@@ -1178,6 +1328,8 @@ text-shadow: 0 0 2px rgba(0, 0, 0, 0.478);
   transform: none;
   
 }
+
+
 
 
 
@@ -1200,21 +1352,6 @@ text-shadow: 0 0 2px rgba(0, 0, 0, 0.478);
   overflow: hidden;
   }
   
-  #selected-flash {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  background-color: rgb(255, 147, 248);
-  border-bottom: 2px solid black;
-  box-sizing: border-box;
-  font-size: 16px;
-  }
-  
-  #selected-flash-name {
-  text-shadow: 0 0 8px #00ff48;
-  }
   
   .booking-calendar {
   height: calc(100% - 45px);
@@ -1239,6 +1376,7 @@ text-shadow: 0 0 2px rgba(0, 0, 0, 0.478);
   background-color: rgba(255, 147, 248, 0.929);
   color: #000000;
   border-radius: 10px;
+  border: 2px outset grey;
   box-shadow: 0 0 20px rgb(255, 255, 255) !important;
   transition: opacity 0.3s ease;
   z-index: 2000;
@@ -1592,7 +1730,7 @@ html, body {
     transform: none !important;
     top: 0 !important;
     width: 100vw !important;
-    height: 94vh !important;
+    height: 100dvh !important;
   }
 
 
@@ -1627,15 +1765,41 @@ html, body {
     width: 140px;
   }
 
+
+
+  #flash-window {
+    position: fixed;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    transform: none !important;
+    z-index: 99999 !important;
+    background: #c0c0c0f3;
+  }
+
+  .flash-body {
+    height: 100%;
+    padding-bottom: 75px;
+  }
+
+  #flash-window .flash-body {
+    display: block !important;
+  }
+
   #booking-window {
+    position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    transform: none !important;
     top: 0 !important;
     width: 100vw !important;
     height: 94dvh !important;
-    z-index: 99999 !important;
+    transform: none !important;
+    z-index: 100001 !important;
+    -webkit-overflow-scrolling: touch;
   }
 
   #booking-window {
@@ -1663,65 +1827,62 @@ html, body {
   }
 
 
-/* MAKE THE FLASH WINDOW FULL SCREEN */
-#flash-window {
-  left: 0 !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  transform: none !important;
-  background: #c0c0c0f3;
-}
+.book-button {
 
-/* HIDE THE DESKTOP INDIVIDUAL FLASH */
-#flash-window .flash-body {
-  display: none !important;
-}
-
-/* MOBILE FLASH SHEET */
-#flash-window .flash-body-mobile {
-  display: block !important;
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 100dvh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  box-sizing: border-box;
-}
-
-/* KEEP THE IMAGE PROPORTIONAL */
-#flash-window .flash-png {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
-  max-width: none;
-  max-height: none;
-}
-
-/* BOOK BUTTON IS HIDDEN UNTIL THE SHEET IS TAPPED */
-#flash-window .mobile-flash-book {
-  display: none;
   position: fixed;
+  top: 50%;
   left: 50%;
-  bottom: 25px;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   z-index: 100001;
-  padding: 12px 24px;
-  background: #c0c0c0f3;
+  padding: 6px 12px;
+  background: #c0c0c0d0;
   color: black;
   border: 3px outset white;
   font-family: inherit;
   font-size: 18px;
   cursor: pointer;
+  font-size: 12px;
+  border-width: 2px;
 }
 
-#flash-window .mobile-flash-book.visible {
-  display: block;
-}
+
+  #newsletter-desktop {
+    display: none;
+  }
+
+  #newsletter-mobile {
+    display: block;
+  }
+
+  .newsletter-subscribe {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100%;
+    margin: 20px auto;
+    z-index: auto;
+  }
+
+  #newsletter-handle {
+    display: none;
+  }
+
+  .newsletter-content {
+    padding: 12px;
+  }
+
+  .newsletter-subscribe h3 {
+    font-size: 16px;
+  }
+
+  .embeddable-buttondown-form {
+    flex-direction: column;
+  }
+
+  .embeddable-buttondown-form input[type="email"] {
+    width: 100%;
+    font-size: 16px;
+  }
 
 }
