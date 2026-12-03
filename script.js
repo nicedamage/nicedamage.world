@@ -678,8 +678,12 @@ const site = document.getElementById("site-content");
 
 // Check whether the visitor is returning from Buttondown
 const subscriptionURL = new URL(window.location.href);
+
+// Handle Buttondown's additional email parameter
 const subscriptionStatus =
-  subscriptionURL.searchParams.get("subscribed");
+  subscriptionURL.searchParams
+    .get("subscribed")
+    ?.split("?")[0];
 
 const returningSubscriber =
   subscriptionStatus === "pending" ||
@@ -838,6 +842,7 @@ if (returningSubscriber && newsletterWindow) {
 
     // Clean up the URL without refreshing
     subscriptionURL.searchParams.delete("subscribed");
+    subscriptionURL.searchParams.delete("email_address");
 
     window.history.replaceState(
       window.history.state,
