@@ -806,8 +806,8 @@ if (returningSubscriber && newsletterWindow) {
         <p>look out for a "confirm your subscription" message.
         if you can't find it, check your spam or junk
         folder and mark it as "not spam".</p>
-        
-        <p>click "confirm your subscription"</p>
+
+        <p>be sure to confirm your subscription!</p>
 
         <button type="button" class="dispatch-ok">
           okay
@@ -830,17 +830,17 @@ if (returningSubscriber && newsletterWindow) {
 
     }
 
-    // Display the window on desktop and mobile
+    // Display the window
     newsletterWindow.classList.add("subscription-return");
     document.body.appendChild(newsletterWindow);
 
-    // Close the window when "ok" is clicked
+    // Close the window
     content.querySelector(".dispatch-ok")
       .addEventListener("click", () => {
         newsletterWindow.hidden = true;
       });
 
-    // Clean up the URL without refreshing
+    // Clean up the URL
     subscriptionURL.searchParams.delete("subscribed");
     subscriptionURL.searchParams.delete("email_address");
 
@@ -852,4 +852,6 @@ if (returningSubscriber && newsletterWindow) {
 
   }
 }
+
+
 
