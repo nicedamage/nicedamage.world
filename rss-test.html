@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nice damage dispatch — rss test</title>
+
+  <style>
+    body {
+      background: #c0c0c0;
+      font-family: "Times New Roman", Times, serif;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    figure {
+      margin: 25px 0;
+      text-align: center;
+    }
+
+    figcaption {
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .date {
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 40px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="dispatch-feed">
+    receiving transmissions...
+  </div>
+
+  <script>
+    async function loadDispatch() {
+      const container = document.getElementById("dispatch-feed");
+
+      try {
+        const response = await fetch(
+          "https://buttondown.com/nice.damage/rss"
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const xml = await response.text();
+
+        const feed = new DOMParser().parseFromString(
+          xml,
+          "text/xml"
+        );
+
+        if (feed.querySelector("parsererror")) {
+          throw new Error("Invalid RSS feed");
+        }
+
+        const posts = feed.querySelectorAll("item");
+
+        container.replaceChildren();
+
+        if (!posts.length) {
+          container.textContent = "no dispatches yet";
+          return;
+        }
+
+        posts.forEach(post => {
+          const article = document.createElement("article");
+
+          const title = document.createElement("h2");
+          title.textContent = post.querySelector("title").textContent;
+
+          const date = document.createElement("p");
+            date.className = "date";
+            date.textContent = new Date(
+            post.querySelector("pubDate").textContent
+        ).toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "America/Vancouver"
+        }).toLowerCase();
+
+          const content = document.createElement("div");
+
+          // Trusted personal feed: isolated test only.
+          content.innerHTML =
+            post.querySelector("description").textContent;
+
+          const divider = document.createElement("div");
+          divider.className = "divider";
+          divider.textContent = "✯ ༺ ♡ ༻ ✯";
+
+          article.append(title, date, content, divider);
+          container.appendChild(article);
+        });
+
+      } catch (error) {
+        container.textContent =
+          "transmission failed: " + error.message;
+
+        console.error(error);
+      }
+    }
+
+    loadDispatch();
+  </script>
+
+</body>
+</html>

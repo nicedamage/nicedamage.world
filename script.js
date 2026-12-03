@@ -676,20 +676,39 @@ const enterButton = document.getElementById("enter-button");
 const landing = document.getElementById("landing");
 const site = document.getElementById("site-content");
 
+// Check whether the visitor is returning from Buttondown
+const subscriptionURL = new URL(window.location.href);
+const subscriptionStatus =
+  subscriptionURL.searchParams.get("subscribed");
+
+const returningSubscriber =
+  subscriptionStatus === "pending" ||
+  subscriptionStatus === "true";
+
 if (enterButton && landing && site) {
 
-  enterButton.addEventListener("click", () => {
-    landing.classList.add("hidden");
+  if (returningSubscriber) {
 
-    setTimeout(() => {
-      site.classList.add("visible");
-    }, 400);
+    // Skip the landing page
+    landing.remove();
+    site.classList.add("visible");
 
-    setTimeout(() => {
-      landing.remove();
-    }, 1000);
-  });
+  } else {
 
+    // Normal landing page animation
+    enterButton.addEventListener("click", () => {
+      landing.classList.add("hidden");
+
+      setTimeout(() => {
+        site.classList.add("visible");
+      }, 400);
+
+      setTimeout(() => {
+        landing.remove();
+      }, 1000);
+    });
+
+  }
 }
 
 
@@ -705,9 +724,15 @@ const newsletterBreakpoint = window.matchMedia("(max-width: 1024px)");
 // Move newsletter between desktop and mobile
 
 function moveNewsletter() {
-  if (newsletterBreakpoint.matches) {
+  if (!newsletterWindow) return;
+
+  if (newsletterWindow.classList.contains("subscription-return")) {
+    return;
+  }
+
+  if (newsletterBreakpoint.matches && newsletterMobile) {
     newsletterMobile.appendChild(newsletterWindow);
-  } else {
+  } else if (newsletterDesktop) {
     newsletterDesktop.appendChild(newsletterWindow);
   }
 }
@@ -756,4 +781,70 @@ newsletterHandle.addEventListener("pointerup", () => {
 newsletterHandle.addEventListener("pointercancel", () => {
   newsletterDragging = false;
 });
+
+
+// =========================
+// NEWSLETTER SUBSCRIPTION RETURN
+// =========================
+
+if (returningSubscriber && newsletterWindow) {
+
+  const content =
+    newsletterWindow.querySelector(".newsletter-content");
+
+  if (content) {
+
+    if (subscriptionStatus === "pending") {
+
+      content.innerHTML = `
+        <h3>check your inbox!</h3>
+
+        <p>look out for a "confirm your subscription" message.
+        if you can't find it, check your spam or junk
+        folder and mark it as "not spam".</p>
+        
+        <p>click "confirm your subscription"</p>
+
+        <button type="button" class="dispatch-ok">
+          okay
+        </button>
+      `;
+
+    } else {
+
+      content.innerHTML = `
+        <h3>you're in!</h3>
+
+        <p>thanks for your subscription.</p>
+
+        <p>talk soon. xoxoxo</p>
+
+        <button type="button" class="dispatch-ok">
+          okay
+        </button>
+      `;
+
+    }
+
+    // Display the window on desktop and mobile
+    newsletterWindow.classList.add("subscription-return");
+    document.body.appendChild(newsletterWindow);
+
+    // Close the window when "ok" is clicked
+    content.querySelector(".dispatch-ok")
+      .addEventListener("click", () => {
+        newsletterWindow.hidden = true;
+      });
+
+    // Clean up the URL without refreshing
+    subscriptionURL.searchParams.delete("subscribed");
+
+    window.history.replaceState(
+      window.history.state,
+      "",
+      subscriptionURL.href
+    );
+
+  }
+}
 

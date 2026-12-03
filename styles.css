@@ -151,9 +151,9 @@ main {
   border: 1px outset rgb(136, 136, 136);
   text-align: center;
   color: black;
-  text-shadow: 0 0 10px #daff23;
-  z-index: 999;
-  border-radius: 10px;
+  text-shadow: 0 0 10px yellowgreen;
+  z-index: 9999;
+  border-radius: 6px;
 }
 
 #newsletter-handle {
@@ -240,24 +240,71 @@ main {
   padding: 6px 12px;
   background: rgb(90, 255, 247);
   color: black;
-  border: 1px outset white;
+  border: 1px outset hotpink;
   font-family: inherit;
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
   transition: all 0.2s ease;
-  border-radius: 2px;
+  
 border: 2px rgba(40, 39, 45, 0.629) outset;
 }
 
 .embeddable-buttondown-form button:hover {
   background-color: blue;
-  box-shadow: intset white;
-  color: white;
+  box-shadow: inset white;
+  color: magenta;
 
 }
 
+/* EMBEDDED ABOUT NEWSLETTER */
 
+#newsletter-about {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 15px;
+  background: #c0c0c0;
+  border: 2px outset white;
+  color: black;
+  text-shadow: 0 0 10px yellowgreen;
+  text-align: center;
+}
+
+
+.newsletter-about-content {
+  padding: 15px;
+}
+
+#newsletter-about h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+#newsletter-about p {
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+#newsletter-about .embeddable-buttondown-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#newsletter-about input[type="email"] {
+  width: 100%;
+  font-size: 16px;
+  padding: 8px;
+}
+
+#newsletter-about button {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+}
 
 
 .gif-rail {
@@ -1474,6 +1521,132 @@ text-shadow: 0 0 2px rgba(0, 0, 0, 0.478);
     }
 
 
+/* =========================
+   NICE DAMAGE DISPATCH
+   ========================= */
+
+#dispatch-feed {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.5;
+  color: black;
+  text-shadow: none;
+  user-select: text;
+  width: 100%;
+}
+
+.dispatch-entry {
+  width: 100%;
+  padding: 20px 10px;
+}
+
+.dispatch-date {
+  display: block;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: left;
+  text-decoration: underline;
+  margin-bottom: 25px;
+}
+
+.dispatch-body p {
+  margin-bottom: 16px;
+}
+
+.dispatch-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.dispatch-body figure {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.dispatch-body figcaption {
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+.dispatch-body hr {
+  border: none;
+  border-top: 1px solid black;
+  margin: 25px 0;
+}
+
+.dispatch-divider {
+  text-align: center;
+  font-size: 18px;
+  margin: 40px 0 20px;
+}
+
+
+/* =========================
+   NEWSLETTER SUBSCRIPTION RETURN
+   ========================= */
+
+   #newsletter-window.subscription-return {
+    position: fixed;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    max-width: calc(100vw - 30px);
+    margin: 0;
+    z-index: 100002;
+  }
+  
+  #newsletter-window.subscription-return[hidden] {
+    display: none;
+  }
+  
+  .subscription-return .newsletter-content {
+    padding: 20px;
+  }
+  
+  .subscription-return h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+  
+  .subscription-return p {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+  }
+  
+  .dispatch-ok {
+    padding: 6px 18px;
+    background: rgb(90, 255, 247);
+    color: black;
+    border: 2px rgba(40, 39, 45, 0.629) outset;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .dispatch-ok:hover {
+    background: blue;
+    color: magenta;
+  }
+  
+  .subscription-return #newsletter-handle {
+    cursor: default;
+  }
+
+  .subscription-return .newsletter-move {
+    display: none;
+  }
+
+
+
+
+
 
 
 
@@ -1884,5 +2057,15 @@ html, body {
     width: 100%;
     font-size: 16px;
   }
+
+  .dispatch-entry {
+    padding: 15px 5px;
+  }
+
+  .dispatch-date {
+    font-size: 21px;
+  }
+
+  
 
 }
