@@ -788,6 +788,106 @@ newsletterHandle.addEventListener("pointercancel", () => {
 
 
 // =========================
+// REMEMBER SUBSCRIPTION LOCATION
+// =========================
+
+const subscriptionAboutWindow =
+  document.getElementById("about-window");
+
+const subscriptionAboutBody =
+  subscriptionAboutWindow?.querySelector(".about-body");
+
+const subscriptionForms =
+  document.querySelectorAll(".embeddable-buttondown-form");
+
+subscriptionForms.forEach(form => {
+
+  form.addEventListener("submit", () => {
+
+    const fromAbout = !!form.closest("#about-window");
+
+    try {
+
+      if (fromAbout && subscriptionAboutBody) {
+
+        sessionStorage.setItem(
+          "dispatch-source", "about"
+        );
+
+        sessionStorage.setItem(
+          "dispatch-about-scroll",
+          subscriptionAboutBody.scrollTop.toString()
+        );
+
+      } else {
+
+        sessionStorage.removeItem("dispatch-source");
+        sessionStorage.removeItem("dispatch-about-scroll");
+
+      }
+
+    } catch (error) {
+      console.warn("Could not save window position:", error);
+    }
+
+  });
+
+});
+
+// =========================
+// RESTORE ABOUT WINDOW
+// =========================
+
+if (returningSubscriber) {
+
+  try {
+
+    const source =
+      sessionStorage.getItem("dispatch-source");
+
+    const savedScroll =
+      Number(sessionStorage.getItem("dispatch-about-scroll")) || 0;
+
+    if (
+      source === "about" &&
+      subscriptionAboutWindow &&
+      subscriptionAboutBody
+    ) {
+
+      // Reopen the about window
+      subscriptionAboutWindow.classList.add("visible");
+
+      document.body.appendChild(subscriptionAboutWindow);
+
+      subscriptionAboutWindow.style.zIndex = "9999";
+
+      // Restore the previous scroll position
+      requestAnimationFrame(() => {
+        subscriptionAboutBody.scrollTop = savedScroll;
+      });
+
+      // Restore again after images finish loading
+      if (document.readyState !== "complete") {
+
+        window.addEventListener("load", () => {
+          subscriptionAboutBody.scrollTop = savedScroll;
+        }, { once: true });
+
+      }
+
+    }
+
+    // Clear the saved information
+    sessionStorage.removeItem("dispatch-source");
+    sessionStorage.removeItem("dispatch-about-scroll");
+
+  } catch (error) {
+    console.warn("Could not restore about window:", error);
+  }
+
+}
+
+// =========================
 // NEWSLETTER SUBSCRIPTION RETURN
 // =========================
 
@@ -806,8 +906,8 @@ if (returningSubscriber && newsletterWindow) {
         <p>look out for a "confirm your subscription" message.
         if you can't find it, check your spam or junk
         folder and mark it as "not spam".</p>
-
-        <p>be sure to confirm your subscription!</p>
+        
+        <p>click "confirm your subscription"</p>
 
         <button type="button" class="dispatch-ok">
           okay
@@ -830,19 +930,18 @@ if (returningSubscriber && newsletterWindow) {
 
     }
 
-    // Display the window
+    // Display the window on desktop and mobile
     newsletterWindow.classList.add("subscription-return");
     document.body.appendChild(newsletterWindow);
 
-    // Close the window
+    // Close the window when "ok" is clicked
     content.querySelector(".dispatch-ok")
       .addEventListener("click", () => {
         newsletterWindow.hidden = true;
       });
 
-    // Clean up the URL
+    // Clean up the URL without refreshing
     subscriptionURL.searchParams.delete("subscribed");
-    subscriptionURL.searchParams.delete("email_address");
 
     window.history.replaceState(
       window.history.state,
@@ -852,6 +951,4 @@ if (returningSubscriber && newsletterWindow) {
 
   }
 }
-
-
 
