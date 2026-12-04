@@ -28,6 +28,19 @@
 ========================= */
 
 :root {
+  /* Global layers; local controls stay inside their own window. */
+  --layer-page: 2;
+  --layer-chrome: 10;
+  --layer-local-control: 3;
+  --layer-player: 20;
+  --layer-dock: 30;
+  --layer-message-dock: 59;
+  --layer-window: 40;
+  --layer-message: 60;
+  --layer-confirmation: 70;
+  --layer-sparkles: 80;
+  --layer-landing: 90;
+  --layer-preloader: 100;
   --window-glow: 0 0 12px rgba(255, 255, 255, 0.6);
 }
 
@@ -39,7 +52,7 @@ header {
   left: 0;
   width: 100%;
   padding: 14px 20px;
-  z-index: 10;
+  z-index: var(--layer-chrome);
 }
 
 /* Body + overall page */
@@ -78,7 +91,7 @@ main {
   padding: 200px 0 200px;
   height: 100dvh;
   position: relative;
-  z-index: 2;
+  z-index: var(--layer-page);
   overflow: hidden;
 }
 
@@ -101,7 +114,7 @@ main {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 100001;
+  z-index: var(--layer-local-control);
   margin: 0;
   padding: 12px 24px;
   background: #c0c0c0ee;
@@ -166,7 +179,7 @@ main {
   text-align: center;
   color: black;
   text-shadow: 0 0 11px yellow;
-  z-index: 4;
+  z-index: var(--layer-window);
   /* border-radius: 6px; */
 }
 
@@ -329,7 +342,7 @@ background-color: rgb(0, 255, 229);
   grid-auto-rows: min-content;
   gap: 33px;
   pointer-events: none;
-  z-index: 2;
+  z-index: var(--layer-page);
 }
 
 .gif-rail.left {
@@ -368,7 +381,7 @@ h2 {
     position: fixed;
     top: 82px;
     left: 150px;
-    z-index: 10;
+    z-index: var(--layer-chrome);
     pointer-events: none;
   }
   
@@ -383,7 +396,7 @@ h2 {
 a {
   color: #000000;         
   text-decoration: underline;
-  z-index: 9998;
+  z-index: var(--layer-local-control);
   display: inline-block;
   position: relative;
 }
@@ -466,7 +479,7 @@ nav{
     left: 0;
     width: 100%;
     padding: 14px 20px;
-    z-index: 10;
+    z-index: var(--layer-chrome);
     text-align: center;
   }
 
@@ -491,7 +504,7 @@ background:
   );
 /* border-radius: 10px; */
 border: outset 1px;
-z-index: 5;
+z-index: var(--layer-player);
 }
 
 
@@ -585,7 +598,7 @@ border: 1px solid rgba(0,0,0,0.25);
 display: none;
 align-items: center;
 justify-content: space-between;
-z-index: 9999;
+z-index: var(--layer-dock);
 }
 
 /* ===== Tie-Dye Visualizer ===== */
@@ -791,7 +804,7 @@ position: fixed;
 top: 104px;
 right: 143px;       
 left: auto;
-z-index: 4;
+z-index: var(--layer-dock);
 }
 
 /* THIS is the key */
@@ -842,7 +855,7 @@ background:
 /* border-radius: 10px; */
 border: outset 1px;
 cursor: default;
-z-index: 10;
+z-index: var(--layer-message);
 }
 
 /* minimized */
@@ -864,7 +877,7 @@ bottom: 140px;
 }
 
 #message-board.full {
-z-index: 9999;
+z-index: var(--layer-message);
 }
 
 
@@ -1107,7 +1120,7 @@ cursor: pointer;
 position: fixed;
 bottom: 120px;
 right: 100px;
-z-index: 9999;
+z-index: var(--layer-message-dock);
 }
 
 #message-board.closed + #message-board-mini {
@@ -1164,7 +1177,7 @@ cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10000000;
+  z-index: var(--layer-preloader);
   opacity: 1;
   transition: opacity 0.5s ease;
 }
@@ -1205,7 +1218,7 @@ cursor: pointer;
   align-items: center;
   justify-content: center;
   gap: 20px; /* spacing between enter and sword */
-  z-index: 9999;
+  z-index: var(--layer-landing);
   opacity: 1;
   transition: opacity 0.8s ease;
 }
@@ -1218,6 +1231,7 @@ cursor: pointer;
 
 /* Site content hidden initially */
 #site-content {
+  isolation: isolate;
   opacity: 0;
   transition: opacity 1s ease;
 }
@@ -1268,6 +1282,7 @@ cursor: pointer;
 
 /* ABOUT WINDOW STYLING */
 #about-window {
+  z-index: var(--layer-window);
   position: fixed;
   font-size: 22px;
   top: 80px;
@@ -1284,7 +1299,6 @@ cursor: pointer;
   pointer-events: none;
   transition: opacity 0.3s ease;
   overflow-x: hidden;
-  z-index: 5;
 }
 
 #about-window a {
@@ -1355,7 +1369,7 @@ cursor: pointer;
 
 .contact-ui {
   width: 930px;
-  z-index: 999999;
+  z-index: var(--layer-local-control);
   opacity: 87%;
 }
 
@@ -1412,7 +1426,7 @@ cursor: pointer;
   /* border-radius: 10px; */
   border: 2px outset grey;
   transition: opacity 0.3s ease;
-  z-index: 5;
+  z-index: var(--layer-window);
   cursor: auto !important; 
   transform: none;
   background-color: rgba(255, 147, 248, 0.929);
@@ -1475,7 +1489,7 @@ cursor: pointer;
   /* border-radius: 10px; */
   border: 2px outset grey;
   transition: opacity 0.3s ease;
-  z-index: 5;
+  z-index: var(--layer-window);
   cursor: auto !important; /* shows draggable cursor */
   transform: none;
 }
@@ -1503,7 +1517,7 @@ cursor: pointer;
   transition: opacity 0.3s ease;
   overflow: hidden;
   cursor: auto !important; /* shows draggable cursor */
-  z-index: 5;
+  z-index: var(--layer-window);
 }
 
 #flash-window.minimized {
@@ -1642,7 +1656,7 @@ cursor: pointer;
     width: 300px;
     max-width: calc(100vw - 30px);
     margin: 0;
-    z-index: 100002;
+    z-index: var(--layer-confirmation);
   }
   
   #newsletter-window.subscription-return[hidden] {
@@ -1723,14 +1737,14 @@ cursor: pointer;
     position: fixed;
     top: 0;
     width: 100%;
-    z-index: 1000;
+    z-index: var(--layer-chrome);
     flex-shrink: 0;
   }
 
   header,
   .text-block {
     position: fixed;
-    z-index: 1000;
+    z-index: var(--layer-chrome);
     left: 0;
     padding-right: 10px;
     padding-left: 10px;
@@ -1739,7 +1753,7 @@ cursor: pointer;
   /* If your nav is separate, include it */
   nav {
     width: 100%;
-    z-index: 1000;
+    z-index: var(--layer-local-control);
     padding-top: 5px;
   }
 
@@ -1753,7 +1767,7 @@ cursor: pointer;
     right: 13vw;
     width: 74vw;
     align-self: center;
-    z-index: 1000;
+    z-index: var(--layer-player);
     transform: none;
   }
 
@@ -1866,6 +1880,7 @@ footer{
   width: 100vw !important;
   height: 84.7vh !important;
   transform: none !important;
+  z-index: var(--layer-message);
 }
 
 #message-board.minimized {
@@ -1878,7 +1893,7 @@ footer{
   left: 100px;
 
   transform: scale(0.5);
-  z-index: 9998;
+  z-index: var(--layer-message-dock);
 }
 
 
@@ -1949,7 +1964,7 @@ html, body {
 #music-player {
   position: fixed;
   transform: none;
-  z-index: 1000;
+  z-index: var(--layer-player);
 }
 
 
@@ -2007,6 +2022,7 @@ html, body {
     width: 100vw !important;
     height: 100dvh !important;
     transform: none !important;
+    z-index: var(--layer-window);
     background: #c0c0c0f3;
   }
 
@@ -2028,7 +2044,7 @@ html, body {
     width: 100vw !important;
     height: 94dvh !important;
     transform: none !important;
-    z-index: 100001 !important;
+    z-index: var(--layer-window);
     -webkit-overflow-scrolling: touch;
   }
 
@@ -2049,7 +2065,7 @@ html, body {
     top: 0 !important;
     width: 100vw !important;
     height: 90dvh;
- 
+    z-index: var(--layer-window);
   }
 
   .zine-body {
@@ -2063,7 +2079,7 @@ html, body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 100001;
+  z-index: var(--layer-local-control);
   padding: 6px 12px;
   background: #c0c0c0d0;
   color: black;
@@ -2116,7 +2132,7 @@ html, body {
   }
 
   #dispatch-feed {
-    width: 100%;
+    width: 100;
   }
 
   .dispatch-entry {
@@ -2125,4 +2141,12 @@ html, body {
 
   
 
+}
+
+/* Window focus: ordinary windows rise above their peers, never the board. */
+#site-content .window-active {
+  z-index: calc(var(--layer-window) + 1);
+}
+@media (max-width: 1024px) {
+  #site-content #newsletter-window:not(.subscription-return) { z-index: auto; }
 }

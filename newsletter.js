@@ -72,7 +72,7 @@ async function loadDispatch() {
         divider.innerHTML = `
         <span class="divider-line"></span>
         <span>✯ ༺</span>
-        <span class="divider-line"></span>
+        <span> ❤︎ </span>
         <span>༻ ✯</span>
         <span class="divider-line"></span>
       `;
