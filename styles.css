@@ -166,7 +166,7 @@ main {
   text-align: center;
   color: black;
   text-shadow: 0 0 11px yellow;
-  z-index: 9999;
+  z-index: 4;
   /* border-radius: 6px; */
 }
 
@@ -491,7 +491,7 @@ background:
   );
 /* border-radius: 10px; */
 border: outset 1px;
-z-index: 1000;
+z-index: 5;
 }
 
 
@@ -791,7 +791,7 @@ position: fixed;
 top: 104px;
 right: 143px;       
 left: auto;
-z-index: 9999;
+z-index: 4;
 }
 
 /* THIS is the key */
@@ -842,7 +842,7 @@ background:
 /* border-radius: 10px; */
 border: outset 1px;
 cursor: default;
-z-index: 500;
+z-index: 10;
 }
 
 /* minimized */
@@ -1284,6 +1284,7 @@ cursor: pointer;
   pointer-events: none;
   transition: opacity 0.3s ease;
   overflow-x: hidden;
+  z-index: 5;
 }
 
 #about-window a {
@@ -1411,7 +1412,7 @@ cursor: pointer;
   /* border-radius: 10px; */
   border: 2px outset grey;
   transition: opacity 0.3s ease;
-  z-index: 999999;
+  z-index: 5;
   cursor: auto !important; 
   transform: none;
   background-color: rgba(255, 147, 248, 0.929);
@@ -1474,7 +1475,7 @@ cursor: pointer;
   /* border-radius: 10px; */
   border: 2px outset grey;
   transition: opacity 0.3s ease;
-  z-index: 9999;
+  z-index: 5;
   cursor: auto !important; /* shows draggable cursor */
   transform: none;
 }
@@ -1502,7 +1503,7 @@ cursor: pointer;
   transition: opacity 0.3s ease;
   overflow: hidden;
   cursor: auto !important; /* shows draggable cursor */
-  z-index: 99999;
+  z-index: 5;
 }
 
 #flash-window.minimized {
@@ -1865,7 +1866,6 @@ footer{
   width: 100vw !important;
   height: 84.7vh !important;
   transform: none !important;
-  z-index: 9999999;
 }
 
 #message-board.minimized {
@@ -2007,7 +2007,6 @@ html, body {
     width: 100vw !important;
     height: 100dvh !important;
     transform: none !important;
-    z-index: 99999 !important;
     background: #c0c0c0f3;
   }
 
@@ -2050,7 +2049,7 @@ html, body {
     top: 0 !important;
     width: 100vw !important;
     height: 90dvh;
-    z-index: 99999 !important;
+ 
   }
 
   .zine-body {

@@ -348,7 +348,7 @@ if (aboutLink && aboutWindow && aboutClose) {
     // Move to end of body so it renders on top
     document.body.appendChild(aboutWindow);
   
-    aboutWindow.style.zIndex = "9999";
+    aboutWindow.style.zIndex = "5";
   });
   
 
