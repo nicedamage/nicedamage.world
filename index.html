@@ -4,6 +4,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
+<!-- Preload landing page assets -->
+<link rel="preload" as="image" href="backgrounds/space-03.jpeg">
+<link rel="preload" as="image" href="gifs/loading-05.gif">
+<link rel="preload" as="image" href="gifs/loading-08.gif">
+<link rel="preload" as="image" href="gifs/enter.gif">
+<link rel="preload" as="image" href="gifs/star-banner.gif">
+
   <title>nicedamage.world</title>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="fonts/bianzhidai_noBG-Pearl.otf" as="font" type="font/otf" crossorigin>
@@ -16,14 +24,21 @@
 
 
 <body>
-  <!-- LANDING PAGE -->
-  <div id="landing">
-    <!-- <img id="landing-sword" src="./gifs/magic-ball.gif" alt="sword animation"> -->
-    <img id="landing-sword" src="./gifs/loading-08.gif" alt="sword animation">
-    <div id="enter-button">
-      <img src="./gifs/enter.gif" alt="Enter site">
-    </div>
+<!-- PRELOADER -->
+<div id="preloader">
+  <img src="./gifs/loading-05.gif" alt="loading...">
+</div>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+  <img id="landing-sword"
+       src="./gifs/loading-08.gif"
+       alt="sword animation">
+
+  <div id="enter-button">
+    <img src="./gifs/enter.gif" alt="Enter site">
   </div>
+</div>
 
   <div id="site-content">
 
@@ -189,7 +204,7 @@ i am posting to potentiate myself.
     <div class="about-body">
       <img src="/gifs/about-me.gif" >
       <br>
-      <img src="me!.jpeg" alt="" style=" width: 250px; border: 5px ridge rgb(255, 119, 0);">
+      <img src="me!.jpeg" alt="" style=" width: 250px; border: 9px ridge rgb(255, 119, 0);">
       <p>a warm welcome to the website of myra lintaman, the beating heart behind the creative project that is <a href="https://www.instagram.com/nice.damage/" target="_blank"><word style="text-shadow: 0 0 16px #00ff5e;" >@nice.damage</word></a>!
         <br>
         <br>
@@ -264,7 +279,7 @@ i am posting to potentiate myself.
         </div>
         <div class="newsletter-content">
   
-          <h3 >i long to get the fuck off instagr★m, so im starting a newsletter. </h3>
+          <h3 >i long to get the fuck off instagr*m, so im starting a newsletter. </h3>
            <p>subscribe to get flash drops, zine stuff, events + other updates to ur email inbox. once a month. no BS, just the goods.</p>
     
           <form
@@ -354,7 +369,7 @@ i am posting to potentiate myself.
     </div>
   
     <!-- Inner scroll panel matches the tracking dimensions of your layout design -->
-    <div class="zine-body" style="height: 70vh; overflow: hidden; background-color: white; border: rgb(243, 81, 255) ridge 10px; border-radius: 0 0 10px 10px;">
+    <div class="zine-body" style="height: 70vh; overflow: hidden; background-color: white; border: rgb(243, 81, 255) ridge 10px;">
       <iframe 
         src="https://nicedamage.square.site/" 
         style="width: 100%; height: 100%; background: #ffffffc6;" 

@@ -672,6 +672,73 @@ if (flashBook && bookingWindow) {
 
 });
 
+// =========================
+// PRELOADER
+// =========================
+
+const preloader = document.getElementById("preloader");
+
+function preloadImage(src) {
+  return new Promise(resolve => {
+    const image = new Image();
+
+    image.onload = resolve;
+    image.onerror = resolve;
+
+    image.src = src;
+  });
+}
+
+async function finishPreloading() {
+  if (!preloader) return;
+
+  // Wait for essential visual assets
+  const essentialAssets = Promise.allSettled([
+    preloadImage("backgrounds/space-03.jpeg"),
+    preloadImage("gifs/loading-05.gif"),
+    preloadImage("gifs/loading-08.gif"),
+    preloadImage("gifs/enter.gif"),
+    preloadImage("gifs/star-banner.gif"),
+    document.fonts
+      ? document.fonts.ready
+      : Promise.resolve()
+  ]);
+
+  // Safety timeout
+  await Promise.race([
+    essentialAssets,
+    new Promise(resolve => setTimeout(resolve, 6000))
+  ]);
+
+  // Update responsive layout
+  window.dispatchEvent(new Event("resize"));
+
+  // Allow the browser to settle the layout
+  await new Promise(resolve => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(resolve);
+    });
+  });
+
+  // Fade out the preloader
+  preloader.classList.add("hidden");
+
+  // Remove it after the fade
+  setTimeout(() => {
+    preloader.remove();
+  }, 500);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    finishPreloading,
+    { once: true }
+  );
+} else {
+  finishPreloading();
+}
+
 const enterButton = document.getElementById("enter-button");
 const landing = document.getElementById("landing");
 const site = document.getElementById("site-content");
