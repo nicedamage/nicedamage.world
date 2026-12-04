@@ -69,7 +69,13 @@ async function loadDispatch() {
         // Decorative divider
         const divider = document.createElement("div");
         divider.className = "dispatch-divider";
-        divider.textContent = "✯ ༺ ♡ ༻ ✯";
+        divider.innerHTML = `
+        <span class="divider-line"></span>
+        <span>✯ ༺</span>
+        <span class="divider-line"></span>
+        <span>༻ ✯</span>
+        <span class="divider-line"></span>
+      `;
   
         article.append(date, content, divider);
         container.appendChild(article);

@@ -1577,7 +1577,7 @@ cursor: pointer;
 .dispatch-date {
   display: block;
   font-family: inherit;
-  font-size: 24px;
+  font-size: 16px;
   font-weight: normal;
   text-align: left;
   text-decoration: underline;
@@ -1611,9 +1611,20 @@ cursor: pointer;
 }
 
 .dispatch-divider {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  white-space: nowrap;
   font-size: 18px;
   margin: 40px 0 20px;
+}
+
+.divider-line {
+  flex: 1;
+  min-width: 0;
+  border-top: 2.5px dotted currentColor;
+  filter: drop-shadow(0 0 5px #ec83ff);
 }
 
 
@@ -2105,12 +2116,12 @@ html, body {
     font-size: 16px;
   }
 
-  .dispatch-entry {
-    padding: 15px 5px;
+  #dispatch-feed {
+    width: 100%;
   }
 
-  .dispatch-date {
-    font-size: 21px;
+  .dispatch-entry {
+    padding: 15px 5px;
   }
 
   
