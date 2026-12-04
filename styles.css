@@ -85,8 +85,8 @@ main {
 .page-center {
   width: 100dvw;
   max-width: 770px;
-  background: #c0c0c0f3;
-  /* background-image: url(grey02.gif); */
+  /* background: #c0c0c0f3; */
+  background-image: url(backgrounds/grey02.gif);
   border-radius: 2px;
   overflow-y: auto;  /* THIS scrolls */
   max-height: calc(100vh - 220px);
@@ -144,6 +144,7 @@ main {
     height: 100%;
     overflow-y: auto;
     padding: 20px;
+    padding-top: 0px;
     border:  rgb(255, 102, 0) 12px groove;
     text-shadow: 0 0 11px #ec83ff;
 }
