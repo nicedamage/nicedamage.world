@@ -115,9 +115,9 @@ main {
 }
 
 .book-button:hover {
-  background: (255, 106, 228);
   color: blue;
   box-shadow:inset 0 0 5px rgb(135, 135, 135);
+  font-size: 105%;
 }
 
 .book-button:active {
@@ -164,7 +164,7 @@ main {
   border: 2px outset rgb(136, 136, 136);
   text-align: center;
   color: black;
-  text-shadow: 0 0 10px #ffbf00;
+  text-shadow: 0 0 11px yellow;
   z-index: 9999;
   /* border-radius: 6px; */
 }
@@ -173,11 +173,7 @@ main {
   display: flex;
   text-align: left;
   justify-content: space-between;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.768),
-    rgb(200, 104, 255)
-  );
+  background: linear-gradient(rgb(255, 255, 255), rgb(0, 0, 255));
   color: rgba(0, 0, 0, 0.805);
   padding: 5px 8px;
   font-size: 13px;
@@ -186,6 +182,7 @@ main {
   user-select: none;
   font-family: bianzhidai_nobg pearl ;
   gap: 6px;
+  height: 6dvh;
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,0.6),
       0 3px 8px rgba(0,0,0,0.35);
@@ -249,7 +246,7 @@ main {
 
 .embeddable-buttondown-form button {
   padding: 6px 12px;
-  background: rgb(105, 255, 158);
+  background: rgb(255, 118, 255);
   color: black;
   border: 1px outset plum;
   font-family: inherit;
@@ -262,10 +259,14 @@ border: 2px rgba(40, 39, 45, 0.629) outset;
 }
 
 .embeddable-buttondown-form button:hover {
-  background-color: blue;
+  color: blue;
+  box-shadow:inset 0 0 2px rgb(135, 135, 135);
   box-shadow: inset white;
-  color: magenta;
 
+}
+
+.embeddable-buttondown-form button:active {
+background-color: rgb(0, 255, 229);
 }
 
 /* EMBEDDED ABOUT NEWSLETTER */
@@ -280,7 +281,7 @@ border: 2px rgba(40, 39, 45, 0.629) outset;
   background: #c0c0c0;
   border: 2px outset white;
   color: black;
-  text-shadow: 0 0 10px rgba(255, 0, 255, 0.771);
+  text-shadow: 0 0 10px #ff8100;
   text-align: center;
 }
 
@@ -388,10 +389,11 @@ a {
 
 a:hover {
   text-decoration: none;
-  color: magenta;
+  color: white;
   display: inline;
   white-space: normal;
   line-height: 1;
+  
 }
 
 a:not(.message-board-btn):hover {
@@ -926,7 +928,7 @@ font-weight: bold;
 }
 
 #message-board.minimized .mb-open:hover {
-  color: magenta;
+  color: white;
   background: blue;
 }
 
@@ -1135,7 +1137,7 @@ cursor: pointer;
 }
 
 .post-button:hover {
-  color: magenta;
+  color: white;
   background: blue;
 }
 
@@ -1538,18 +1540,6 @@ cursor: pointer;
       border: 0;
     }
 
-    .flash-item:hover {
-      transform: scale(105%);
-      cursor: pointer;
-      filter: drop-shadow(0 0 8px #00ffcc) drop-shadow(0 0 20px #00ffcc);
-    }
-    
-    .flash-item img { 
-      display: block; 
-      width: 100%; 
-      height: auto; 
-    }
-
     #flash-window .flash-body::-webkit-scrollbar {
       width: 12px;
     }
@@ -1572,12 +1562,10 @@ cursor: pointer;
 #dispatch-feed {
   font-family: "Times New Roman", Times, serif;
   font-size: 16px;
-  font-weight: normal;
   line-height: 1.5;
   color: black;
-  text-shadow: none;
   user-select: text;
-  width: 100%;
+  width: 80%;
 }
 
 .dispatch-entry {
@@ -1676,7 +1664,7 @@ cursor: pointer;
   
   .dispatch-ok:hover {
     background: blue;
-    color: magenta;
+    color: rgb(56, 255, 103);
   }
   
   .subscription-return #newsletter-handle {
