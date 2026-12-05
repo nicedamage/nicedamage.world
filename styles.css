@@ -36,12 +36,15 @@
   --layer-dock: 30;
   --layer-message-dock: 29;
   --layer-window: 40;
+  --layer-message-minimized: 45;
+  --layer-subscription: 50;
   --layer-message: 60;
   --layer-confirmation: 70;
   --layer-sparkles: 110;
   --layer-landing: 90;
   --layer-preloader: 100;
   --window-glow: 0 0 12px rgba(255, 255, 255, 0.6);
+  
 }
 
 header {
@@ -88,7 +91,7 @@ main {
 .page-layout {
   display: flex;
   justify-content: center;
-  padding: 200px 0 200px;
+  padding: 200px 0 133px;
   height: 100dvh;
   position: relative;
   z-index: var(--layer-page);
@@ -102,7 +105,7 @@ main {
   background-image: url(backgrounds/grey02.gif);
   border-radius: 2px;
   overflow-y: auto;  /* THIS scrolls */
-  max-height: calc(100vh - 220px);
+  max-height: calc(100vh - 140px);
   transform: translatex(-180px);
   
 }
@@ -867,6 +870,19 @@ overflow: auto;
 bottom: 140px;
 }
 
+@media (width > 1024px) {
+
+  #message-board.minimized {
+    top: var(--message-board-top, 420px);
+    bottom: auto;
+    height: var(--message-board-height, 320px);
+    max-height: none;
+    min-height: 0;
+    z-index: var(--layer-message-minimized);
+  }
+
+}
+
 #message-board.full {
   width: 55vw;
   height: 95vh;
@@ -1446,17 +1462,13 @@ cursor: pointer;
 
 
 .booking-body {
-  height: 64.5vh;
+ 
   position: absolute;
   top: 6dvh;
   bottom: 0;
   left: 0;
   right: 0;
   overflow-y: auto;
-}
-
-.booking-body {
-  height: calc(100% - 45px);
   background-color: white;
   border: rgb(243, 81, 255) ridge 10px;
   /* border-radius: 0 0 10px 10px; */
@@ -2027,7 +2039,7 @@ html, body {
     bottom: 0;
     top: 0 !important;
     width: 100vw !important;
-    height: 94dvh !important;
+    height: 100vh !important;
     transform: none !important;
     z-index: var(--layer-window);
     -webkit-overflow-scrolling: touch;
@@ -2049,7 +2061,7 @@ html, body {
     transform: none !important;
     top: 0 !important;
     width: 100vw !important;
-    height: 90dvh;
+    height: 100dvh;
     z-index: var(--layer-window);
   }
 
@@ -2134,4 +2146,352 @@ html, body {
 }
 @media (max-width: 1024px) {
   #site-content #newsletter-window:not(.subscription-return) { z-index: auto; }
+}
+
+/* =========================
+   RESPONSIVE DESKTOP LAYOUT
+   ========================= */
+
+   @media (width > 1024px) {
+
+    :root {
+      --desktop-gap: clamp(16px, 2.1vw, 30px);
+      --rail-width: clamp(60px, 6.8vw, 97px);
+      --rail-gap: clamp(8px, 3.6dvh, 33px);
+  
+      --sidebar-width: clamp(250px, 22.3vw, 320px);
+  
+      --desktop-inset: calc(
+        var(--rail-width) + var(--desktop-gap) + 3px
+      );
+    }
+  
+    .gif-rail {
+      top: max(80px, var(--desktop-header-height, 80px));
+  
+      bottom: max(
+        80px,
+        var(--desktop-footer-height, 80px)
+      );
+  
+      width: var(--rail-width);
+      gap: var(--rail-gap);
+  
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .gif-rail img {
+      width: 100%;
+      min-height: 0;
+      flex: 0 1 auto;
+      object-fit: contain;
+    }
+
+      /* RESPONSIVE CENTER SCROLL */
+
+  .page-layout {
+    padding-left: var(--desktop-inset);
+    padding-right: var(--desktop-inset);
+
+    padding-top: calc(
+  var(--desktop-welcome-bottom, 180px) + 25px
+);
+
+    padding-bottom: max(
+      133px,
+      calc(var(--desktop-footer-height, 80px) + 20px)
+    );
+  }
+
+  .page-center {
+    width: 100%;
+    min-width: 0;
+    max-width: 770px;
+    transform: none;
+
+    margin-right: calc(
+      var(--sidebar-width) + var(--desktop-gap) + 10px
+    );
+  }
+
+  .text-block {
+    left: calc(var(--desktop-inset) + 20px);
+    top: calc(var(--desktop-header-height, 80px) + 15px);
+  
+    max-width: calc(
+      100vw - var(--desktop-inset) * 2
+      - var(--sidebar-width) - var(--desktop-gap) - 20px
+    );
+  }
+
+  /* RESPONSIVE SIDEBAR WINDOWS */
+
+  #music-player {
+    top: 105px;
+  }
+
+  #music-player,
+  #message-board.minimized {
+    width: var(--sidebar-width);
+    right: var(--desktop-inset);
+  }
+
+  #music-player-mini {
+    right: calc(var(--desktop-inset) + 13px);
+  }
+
+  .wmp-visualizer {
+    height: clamp(60px, 17dvh, 125px);
+  }
+
+  #music-player .wmp-controls {
+    gap: 6px;
+  }
+
+  #music-player .wmp-controls button {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  /* RESPONSIVE SUBSCRIPTION WINDOW */
+
+  #site-content #newsletter-window:not(.subscription-return) {
+    width: clamp(190px, 15.3vw, 220px);
+    z-index: var(--layer-subscription);
+  }
+
+  #message-board.minimized .mb-messages,
+#message-board.minimized #messages {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+#message-board.minimized .mb-open {
+  flex-shrink: 0;
+}
+
+header,
+footer {
+  white-space: nowrap;
+}
+
+header .banner,
+footer .banner {
+  display: inline-block;
+  width: 33.3333%;
+  height: auto;
+  vertical-align: middle;
+}
+
+header,
+footer {
+  font-size: 0;
+}
+
+footer small {
+  font-size: 13px;
+  white-space: normal;
+}
+
+/* AUTOMATIC COMPACT MESSAGE BOARD */
+
+#message-board.minimized.compact-desktop {
+  display: none;
+}
+
+#message-board.minimized.compact-desktop
++ #message-board-mini {
+  display: flex;
+  top: auto;
+  bottom: calc(
+    var(--desktop-footer-height, 80px) + 10px
+  );
+  right: var(--desktop-inset);
+  transform: scale(0.75);
+  transform-origin: bottom right;
+}
+
+/* PINNED DISPATCH SUBSCRIPTION */
+}
+
+/* =========================
+   INTEGRATED DISPATCH SUBSCRIPTION
+   ========================= */
+
+.page-center.subscribe-side {
+  display: flex;
+  overflow: hidden;
+  border: rgb(255, 102, 0) 12px groove;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.page-center .page-scroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  border: none;
+  overflow-y: auto;
+}
+
+#dispatch-subscription {
+  min-width: 0;
+  padding: 12px;
+  color: black;
+  text-align: center;
+  text-shadow: 0 0 10px #ff8100;
+}
+
+.dispatch-invitation img {
+  max-width: 100%;
+  margin-bottom: 10px;
+}
+
+.dispatch-invitation h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.dispatch-invitation p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+#dispatch-subscription button {
+  width: 100%;
+}
+
+/* DESKTOP SIDEBAR */
+
+@media (width > 1024px) {
+
+  .page-center.subscribe-side {
+    flex-direction: row-reverse;
+  }
+
+  #dispatch-subscription {
+    flex: 0 0 clamp(180px, 25%, 240px);
+    align-self: stretch;
+    overflow-y: auto;
+    border-left: 2px groove white;
+  }
+
+  #dispatch-feed {
+    width: 100%;
+  }
+
+}
+
+/* COMPACT DESKTOP + MOBILE */
+
+@media (max-width: 1024px) {
+
+  .page-center.subscribe-side {
+    flex-direction: column;
+  }
+
+}
+
+/* RESPONSIVE SUBSCRIPTION FORM */
+
+@container (max-width: 520px) {
+
+  #dispatch-subscription {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 8px;
+    border-left: none;
+    border-bottom: 2px groove white;
+  }
+
+  .dispatch-invitation {
+    display: none;
+  }
+
+  #dispatch-subscription .embeddable-buttondown-form {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  #dispatch-subscription input[type="email"] {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  #dispatch-subscription button {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+}
+/* COMPACT DESKTOP */
+
+@media (1024px < width <= 1250px) {
+
+  .page-center.subscribe-side {
+    flex-direction: column;
+  }
+
+}
+
+/* MOBILE SUBSCRIPTION BAR */
+
+@media (max-width: 1024px) {
+
+  .page-center.subscribe-side {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  #dispatch-subscription {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+  padding: 4px 8px;
+    border-left: none;
+    border-bottom: 2px groove white;
+  }
+
+  .dispatch-invitation {
+    display: none;
+  }
+
+  #dispatch-subscription .embeddable-buttondown-form {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  #dispatch-subscription input[type="email"] {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    font-size: 16px;
+    padding: 5px 8px;
+  }
+
+  #dispatch-subscription button {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .page-center.subscribe-side .page-scroll {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+  }
+
 }
