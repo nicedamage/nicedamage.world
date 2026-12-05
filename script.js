@@ -1813,3 +1813,105 @@ window.addEventListener("message", event => {
   }
 
 });
+
+// =========================
+// SUBSCRIPTION REQUEST FEEDBACK
+// =========================
+
+let dispatchTimeout;
+let dispatchSending = false;
+
+const dispatchButtons = document.querySelectorAll(
+  '.embeddable-buttondown-form button[type="submit"]'
+);
+
+function resetDispatchFeedback() {
+  clearTimeout(dispatchTimeout);
+  dispatchSending = false;
+
+  dispatchButtons.forEach(button => {
+    button.textContent = "subscribe";
+    button.disabled = false;
+  });
+}
+
+document.querySelectorAll(
+  ".embeddable-buttondown-form"
+).forEach(form => {
+
+  form.addEventListener("submit", event => {
+
+    if (dispatchSending) {
+      event.preventDefault();
+      return;
+    }
+
+    dispatchSending = true;
+
+    dispatchButtons.forEach(button => {
+      button.disabled = true;
+    });
+
+    const button = form.querySelector(
+      'button[type="submit"]'
+    );
+
+    if (button) {
+      button.textContent = "sending...";
+    }
+
+    dispatchTimeout = setTimeout(() => {
+
+      resetDispatchFeedback();
+
+      if (!newsletterWindow) return;
+
+      const content = newsletterWindow.querySelector(
+        ".newsletter-content"
+      );
+
+      if (!content) return;
+
+      content.innerHTML = `
+        <h3>transmission uncertain...</h3>
+        <p>we couldn't confirm your subscription.</p>
+        <p>check your inbox or spam folder.
+        you may also already be subscribed!</p>
+        <p>if nothing arrives, please try again later.</p>
+        <button type="button" class="dispatch-ok">
+          okay
+        </button>
+      `;
+
+      newsletterWindow.classList.add("subscription-return");
+      document.body.appendChild(newsletterWindow);
+      newsletterWindow.hidden = false;
+
+      content.querySelector(".dispatch-ok")
+        .addEventListener("click", () => {
+          newsletterWindow.hidden = true;
+        });
+
+    }, 15000);
+  });
+});
+
+window.addEventListener("message", event => {
+
+  const frame = document.getElementById(
+    "dispatch-submit-frame"
+  );
+
+  if (
+    event.origin !== window.location.origin ||
+    !frame ||
+    event.source !== frame.contentWindow
+  ) return;
+
+  if (
+    event.data?.type === "dispatch-subscription" &&
+    ["pending", "true"].includes(event.data.status)
+  ) {
+    resetDispatchFeedback();
+  }
+});
