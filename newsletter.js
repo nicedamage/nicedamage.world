@@ -83,8 +83,9 @@ async function loadDispatch() {
   
     } catch (error) {
       container.textContent =
-        "transmission interrupted... please try again later.";
-  
+        "transmission interrupted... " +
+        error.name + ": " + error.message;
+    
       console.error("Dispatch error:", error);
     }
   }
