@@ -72,7 +72,7 @@
     <canvas id="visualizer-canvas"></canvas>
   </div>
 
-  <audio id="audio"></audio>
+  <audio id="audio" preload="metadata" playsinline></audio>
 
   <div class="wmp-controls">
     <button id="prev">◀◀</button>
@@ -131,7 +131,45 @@
 
 
 
-  <main class="page-center">
+  <main class="page-center subscribe-side">
+    <aside id="dispatch-subscription">
+
+      <div class="dispatch-invitation">
+    
+        <img src="gifs/message.gif" alt="">
+    
+        <h3>in an effort to make instagram obsolete in my life, i started this newsletter!</h3>
+    
+        <p>
+          subscribe to get flash drops, zine stuff,
+          events + other updates right to your email inbox.
+          once a month. no BS, just the goods.
+        </p>
+    
+      </div>
+    
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/nice.damage"
+        method="post"
+        class="embeddable-buttondown-form"
+        target="dispatch-submit-frame"
+      >
+    
+        <input
+          type="email"
+          name="email"
+          placeholder="your email address..."
+          aria-label="Email address"
+          required
+        >
+    
+        <input type="hidden" value="1" name="embed">
+    
+        <button type="submit">subscribe</button>
+    
+      </form>
+    
+    </aside>
     <div class="page-scroll">
       <div id="dispatch-feed">
         receiving transmissions...
@@ -231,6 +269,7 @@ i am posting to potentiate myself.
             action="https://buttondown.com/api/emails/embed-subscribe/nice.damage"
             method="post"
             class="embeddable-buttondown-form"
+            target="dispatch-submit-frame"
           >
         <br>
             <input
@@ -270,40 +309,33 @@ i am posting to potentiate myself.
     </div>
   </div>
 
-    <!-- NEWSLETTER SUBSCRIPTION MENU -->
-    <div id="newsletter-desktop">
-      <div class="newsletter-subscribe" id="newsletter-window">
-        <div id="newsletter-handle">
-          <span>nice damage dispatch </span>
-          <span class="newsletter-move" aria-hidden="true" style="font-size: 23px;">✥</span>
-        </div>
-        <div class="newsletter-content">
-  
-          <h3 >i long to get the fuck off instagr*m, so im starting a newsletter. </h3>
-           <p>subscribe to get flash drops, zine stuff, events + other updates to ur email inbox. once a month. no BS, just the goods.</p>
-    
-          <form
-            action="https://buttondown.com/api/emails/embed-subscribe/nice.damage"
-            method="post"
-            class="embeddable-buttondown-form"
-          >
-    
-            <input
-              type="email"
-              name="email"
-              placeholder="your email address..."
-              aria-label="Email address"
-              required
-            >
-    
-            <input type="hidden" value="1" name="embed">
-    
-            <button type="submit">stay updated</button>
-    
-          </form>
-        </div>
-      </div>
-    </div>
+
+<!-- NEWSLETTER SUBMISSION FRAME -->
+
+<iframe
+  id="dispatch-submit-frame"
+  name="dispatch-submit-frame"
+  title="Newsletter subscription"
+  hidden
+></iframe>
+
+<!-- NEWSLETTER CONFIRMATION POPUP -->
+
+<div
+  class="newsletter-subscribe subscription-return"
+  id="newsletter-window"
+  role="dialog"
+  aria-label="Subscription status"
+  hidden
+>
+
+  <div id="newsletter-handle">
+    <span>nice damage dispatch</span>
+  </div>
+
+  <div class="newsletter-content"></div>
+
+</div>
 
 
 <!-- MESSAGE BOARD -->
@@ -447,7 +479,7 @@ i am posting to potentiate myself.
   </footer>
 </div>
 
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=7" defer></script>
   <script type="module" src="messageBoard.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>

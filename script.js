@@ -6,8 +6,7 @@ const focusableWindows = [
   "about-window",
   "booking-window",
   "zines-window",
-  "flash-window",
-  "newsletter-window"
+  "flash-window"
 ];
 
 function focusWindow(target) {
@@ -104,6 +103,17 @@ window.addEventListener("DOMContentLoaded", () => {
 
     if (msgMini) {
       msgMini.addEventListener("click", () => {
+        if (
+          !isMobile() &&
+          msgBoard.classList.contains("compact-desktop")
+        ) {
+          msgBoard.classList.remove("closed", "minimized");
+          msgBoard.classList.add("full");
+        
+          if (mbMin) mbMin.textContent = "_";
+        
+          return;
+        }
 
         // MOBILE → OPEN FULL
 
@@ -183,76 +193,350 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
+   // =========================
+  // RADIO PLAYBACK
+  // =========================
+
   let currentTrack = 0;
 
+  // Only use the visualizer on desktop
+
+  const useVisualizer = !isMobile();
+
+  let audioCtx = null;
+  let analyser = null;
+  let bufferLength = 0;
+  let dataArray = null;
+  let visualizerStarted = false;
+
+  // =========================
+  // PLAYBACK MEMORY
+  // =========================
+
+  const radioStorageKey = "nice-damage-radio";
+
+  let savedRadio = {};
+
+  try {
+    savedRadio = JSON.parse(
+      localStorage.getItem(radioStorageKey) || "{}"
+    ) || {};
+  } catch (error) {
+    console.warn("Could not restore radio:", error);
+  }
+
+  const savedTrackIndex = playlist.findIndex(
+    track => track.src === savedRadio.src
+  );
+
+  if (savedTrackIndex >= 0) {
+    currentTrack = savedTrackIndex;
+  }
+
+  const savedVolume =
+    typeof savedRadio.volume === "number"
+      ? Math.max(0, Math.min(1, savedRadio.volume))
+      : 0.8;
+
+  audio.volume = savedVolume;
+  volume.value = savedVolume;
+
+  function saveRadio() {
+
+    try {
+
+      localStorage.setItem(
+        radioStorageKey,
+        JSON.stringify({
+          src: playlist[currentTrack].src,
+          time: audio.currentTime,
+          volume: audio.volume
+        })
+      );
+
+    } catch (error) {
+      console.warn("Could not save radio:", error);
+    }
+
+  }
+
+  // =========================
+  // LOCK SCREEN INFORMATION
+  // =========================
+  function updateMediaSession() {
+
+    if (
+      !("mediaSession" in navigator) ||
+      !("MediaMetadata" in window)
+    ) return;
+  
+    navigator.mediaSession.metadata =
+      new MediaMetadata({
+  
+        title: playlist[currentTrack].title.toLowerCase(),
+  
+        artist: "nice damage radio",
+  
+        album: "nice damage radio",
+  
+        artwork: [
+          {
+            src: new URL(
+              "music04.jpeg",
+              document.baseURI
+            ).href,
+            type: "image/jpeg"
+          }
+        ]
+  
+      });
+  
+  }
+
+  // =========================
+  // LOAD TRACK
+  // =========================
+
   function loadTrack(index) {
+
     audio.src = playlist[index].src;
-    trackTitle.textContent = playlist[index].title;
+    trackTitle.textContent = playlist[index].title.toLowerCase();
+
+    updateMediaSession();
+
   }
 
   loadTrack(currentTrack);
 
-  const AudioContext =
-    window.AudioContext || window.webkitAudioContext;
+  // Restore previous listening position
 
-  const audioCtx = new AudioContext();
-  const source = audioCtx.createMediaElementSource(audio);
-  const analyser = audioCtx.createAnalyser();
+  audio.addEventListener("loadedmetadata", () => {
 
-  analyser.fftSize = 128;
+    if (
+      savedRadio.src === playlist[currentTrack].src &&
+      Number.isFinite(savedRadio.time) &&
+      savedRadio.time > 0 &&
+      savedRadio.time < audio.duration
+    ) {
 
-  const bufferLength = analyser.frequencyBinCount;
-  const dataArray = new Uint8Array(bufferLength);
+      audio.currentTime = savedRadio.time;
 
-  source.connect(analyser);
-  analyser.connect(audioCtx.destination);
+    }
 
+  }, { once: true });
+
+  // =========================
+  // DESKTOP AUDIO VISUALIZER
+  // =========================
+
+  function initializeVisualizer() {
+
+    if (!useVisualizer || audioCtx) return;
+
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    audioCtx = new AudioContext();
+
+    const source =
+      audioCtx.createMediaElementSource(audio);
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 128;
+
+    bufferLength = analyser.frequencyBinCount;
+    dataArray = new Uint8Array(bufferLength);
+
+    source.connect(analyser);
+    analyser.connect(audioCtx.destination);
+
+  }
+
+  // =========================
   // PLAY / PAUSE
+  // =========================
+
+  async function playRadio() {
+
+    try {
+
+      initializeVisualizer();
+
+      if (audioCtx && audioCtx.state !== "running") {
+        await audioCtx.resume();
+      }
+
+      await audio.play();
+
+    } catch (error) {
+
+      console.warn("Radio playback interrupted:", error);
+
+    }
+
+  }
+
+  function pauseRadio() {
+
+    audio.pause();
+    saveRadio();
+
+  }
 
   playBtn.addEventListener("click", () => {
 
     if (audio.paused) {
-      audioCtx.resume();
-      audio.play();
-      playBtn.textContent = "❚❚";
-      renderVisualizer();
+      playRadio();
     } else {
-      audio.pause();
-      playBtn.textContent = "▶";
+      pauseRadio();
     }
 
   });
 
-  // NEXT TRACK
+  // =========================
+  // NEXT / PREVIOUS TRACK
+  // =========================
+
+  function changeTrack(direction) {
+
+    currentTrack =
+      (currentTrack + direction + playlist.length)
+      % playlist.length;
+
+    loadTrack(currentTrack);
+    saveRadio();
+    playRadio();
+
+  }
 
   nextBtn.addEventListener("click", () => {
-    currentTrack = (currentTrack + 1) % playlist.length;
-    loadTrack(currentTrack);
-    audio.play();
+    changeTrack(1);
   });
-
-  // PREVIOUS TRACK
 
   prevBtn.addEventListener("click", () => {
-    currentTrack =
-      (currentTrack - 1 + playlist.length) % playlist.length;
-
-    loadTrack(currentTrack);
-    audio.play();
+    changeTrack(-1);
   });
-
-  // VOLUME
-
-  volume.addEventListener("input", () => {
-    audio.volume = volume.value;
-  });
-
-  // AUTOMATIC NEXT TRACK
 
   audio.addEventListener("ended", () => {
-    currentTrack = (currentTrack + 1) % playlist.length;
-    loadTrack(currentTrack);
-    audio.play();
+    changeTrack(1);
+  });
+
+  // =========================
+  // VOLUME
+  // =========================
+
+  volume.addEventListener("input", () => {
+
+    audio.volume = Number(volume.value);
+    saveRadio();
+
+  });
+
+  // =========================
+  // SYNCHRONIZE PLAYBACK UI
+  // =========================
+
+  audio.addEventListener("playing", () => {
+
+    playBtn.textContent = "❚❚";
+
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.playbackState = "playing";
+    }
+
+    if (analyser && !visualizerStarted) {
+
+      visualizerStarted = true;
+      renderVisualizer();
+
+    }
+
+  });
+
+  audio.addEventListener("pause", () => {
+
+    playBtn.textContent = "▶";
+
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.playbackState = "paused";
+    }
+
+    saveRadio();
+
+  });
+
+  // =========================
+  // NATIVE MEDIA CONTROLS
+  // =========================
+
+  if ("mediaSession" in navigator) {
+
+    const mediaActions = {
+
+      play: playRadio,
+
+      pause: pauseRadio,
+
+      nexttrack: () => changeTrack(1),
+
+      previoustrack: () => changeTrack(-1),
+
+      seekto: details => {
+
+        if (Number.isFinite(details.seekTime)) {
+          audio.currentTime = details.seekTime;
+          saveRadio();
+        }
+
+      }
+
+    };
+
+    for (const [action, handler] of
+      Object.entries(mediaActions)) {
+
+      try {
+
+        navigator.mediaSession.setActionHandler(
+          action,
+          handler
+        );
+
+      } catch (error) {
+        // Some browsers do not support every action
+      }
+
+    }
+
+  }
+
+  // =========================
+  // SAVE LISTENING POSITION
+  // =========================
+
+  let lastRadioSave = 0;
+
+  audio.addEventListener("timeupdate", () => {
+
+    if (Date.now() - lastRadioSave > 3000) {
+
+      saveRadio();
+      lastRadioSave = Date.now();
+
+    }
+
+  });
+
+  window.addEventListener("pagehide", saveRadio);
+
+  document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+      saveRadio();
+    }
+
   });
 
   // =========================
@@ -403,6 +687,133 @@ window.addEventListener("DOMContentLoaded", () => {
     minimizeBtn.textContent = "_";
 
   });
+
+
+  // AUTOMATIC DESKTOP WINDOW SPACING
+// AUTOMATIC DESKTOP WINDOW SPACING
+
+const desktopFooter = document.querySelector("footer");
+const desktopHeader = document.querySelector("header");
+const desktopCenter = document.querySelector(".page-center");
+const desktopWelcome = document.querySelector(".text-block");
+
+function positionMessageBoard() {
+  if (isMobile()) return;
+
+  const gap = 30;
+
+  const anchor = player.classList.contains("closed")
+    ? mini
+    : player;
+
+  const playerBottom = anchor.getBoundingClientRect().bottom;
+
+  const footerTop = desktopFooter
+    ? desktopFooter.getBoundingClientRect().top
+    : window.innerHeight;
+
+  const boardTop = playerBottom + gap;
+
+  const centerBottom =
+  desktopCenter.getBoundingClientRect().bottom;
+
+const availableHeight = Math.max(
+  0,
+  centerBottom - boardTop
+);
+
+  // Temporarily collapse when vertical space is limited
+
+  const wasCompact =
+  msgBoard.classList.contains("compact-desktop");
+
+const isCompact = availableHeight < 180;
+
+msgBoard.classList.toggle(
+  "compact-desktop",
+  isCompact
+);
+
+// Restore the board when space becomes available
+
+if (
+  wasCompact &&
+  !isCompact &&
+  !msgBoard.classList.contains("full")
+) {
+
+  msgBoard.classList.remove("closed");
+  msgBoard.classList.add("minimized");
+
+  if (mbMin) mbMin.textContent = "▢";
+
+}
+
+  msgBoard.style.setProperty(
+    "--message-board-top",
+    `${boardTop}px`
+  );
+
+  msgBoard.style.setProperty(
+    "--message-board-height",
+    `${availableHeight}px`
+  );
+
+  document.documentElement.style.setProperty(
+    "--desktop-footer-height",
+    `${window.innerHeight - footerTop}px`
+  );
+
+  document.documentElement.style.setProperty(
+    "--desktop-header-height",
+    `${desktopHeader.offsetHeight}px`
+  );
+
+  document.documentElement.style.setProperty(
+    "--desktop-welcome-bottom",
+    `${desktopWelcome.getBoundingClientRect().bottom}px`
+  );
+}
+
+// Observe changes in window dimensions
+
+const playerSizeObserver = new ResizeObserver(
+  positionMessageBoard
+);
+
+playerSizeObserver.observe(player);
+playerSizeObserver.observe(mini);
+
+if (desktopFooter) {
+  playerSizeObserver.observe(desktopFooter);
+}
+
+playerSizeObserver.observe(desktopHeader);
+playerSizeObserver.observe(desktopCenter);
+
+playerSizeObserver.observe(desktopWelcome);
+
+// Observe changes in window states
+
+const windowStateObserver = new MutationObserver(
+  positionMessageBoard
+);
+
+windowStateObserver.observe(player, {
+  attributes: true,
+  attributeFilter: ["class"]
+});
+
+windowStateObserver.observe(msgBoard, {
+  attributes: true,
+  attributeFilter: ["class"]
+});
+
+window.addEventListener("resize", positionMessageBoard);
+window.addEventListener("load", positionMessageBoard);
+
+positionMessageBoard();
+
 
   // =========================
   // RESPONSIVE PAGE POSITIONING
@@ -1160,126 +1571,12 @@ if (enterButton && landing && site) {
   }
 
 }
-
 // =========================
-// NEWSLETTER WINDOW
+// NEWSLETTER CONFIRMATION WINDOW
 // =========================
 
 const newsletterWindow =
   document.getElementById("newsletter-window");
-
-const newsletterHandle =
-  document.getElementById("newsletter-handle");
-
-const newsletterDesktop =
-  document.getElementById("newsletter-desktop");
-
-const newsletterMobile =
-  document.getElementById("newsletter-mobile");
-
-const newsletterBreakpoint =
-  window.matchMedia("(max-width: 1024px)");
-
-// MOVE NEWSLETTER BETWEEN DESKTOP AND MOBILE
-
-function moveNewsletter() {
-
-  if (!newsletterWindow) return;
-
-  if (
-    newsletterWindow.classList.contains(
-      "subscription-return"
-    )
-  ) {
-    return;
-  }
-
-  if (
-    newsletterBreakpoint.matches &&
-    newsletterMobile
-  ) {
-
-    newsletterMobile.appendChild(newsletterWindow);
-
-  } else if (newsletterDesktop) {
-
-    newsletterDesktop.appendChild(newsletterWindow);
-
-  }
-
-}
-
-moveNewsletter();
-
-newsletterBreakpoint.addEventListener(
-  "change",
-  moveNewsletter
-);
-
-// =========================
-// DRAGGABLE NEWSLETTER WINDOW
-// =========================
-
-let newsletterDragging = false;
-let newsletterOffsetX = 0;
-let newsletterOffsetY = 0;
-
-newsletterHandle.addEventListener("pointerdown", (e) => {
-
-  if (
-    newsletterBreakpoint.matches ||
-    e.button !== 0
-  ) return;
-
-  const rect =
-    newsletterWindow.getBoundingClientRect();
-
-  newsletterDragging = true;
-
-  newsletterOffsetX = e.clientX - rect.left;
-  newsletterOffsetY = e.clientY - rect.top;
-
-  newsletterHandle.setPointerCapture(e.pointerId);
-
-});
-
-newsletterHandle.addEventListener("pointermove", (e) => {
-
-  if (!newsletterDragging) return;
-
-  const maxX = Math.max(
-    0,
-    window.innerWidth - newsletterWindow.offsetWidth
-  );
-
-  const maxY = Math.max(
-    0,
-    window.innerHeight - newsletterWindow.offsetHeight
-  );
-
-  const x = Math.max(
-    0,
-    Math.min(e.clientX - newsletterOffsetX, maxX)
-  );
-
-  const y = Math.max(
-    0,
-    Math.min(e.clientY - newsletterOffsetY, maxY)
-  );
-
-  newsletterWindow.style.left = x + "px";
-  newsletterWindow.style.top = y + "px";
-  newsletterWindow.style.right = "auto";
-
-});
-
-newsletterHandle.addEventListener("pointerup", () => {
-  newsletterDragging = false;
-});
-
-newsletterHandle.addEventListener("pointercancel", () => {
-  newsletterDragging = false;
-});
 
 // =========================
 // REMEMBER SUBSCRIPTION LOCATION
@@ -1402,71 +1699,117 @@ if (returningSubscriber) {
 // =========================
 // NEWSLETTER SUBSCRIPTION RETURN
 // =========================
+// =========================
+// NEWSLETTER SUBSCRIPTION RETURN
+// =========================
 
-if (returningSubscriber && newsletterWindow) {
+function showSubscriptionPopup(status) {
+
+  if (!newsletterWindow) return;
 
   const content =
     newsletterWindow.querySelector(".newsletter-content");
 
-  if (content) {
+  if (!content) return;
 
-    if (subscriptionStatus === "pending") {
+  if (status === "pending") {
 
-      content.innerHTML = `
-        <h3>check your inbox!</h3>
+    content.innerHTML = `
+      <h3>check your inbox!</h3>
 
-        <p>look out for a "confirm your subscription" message.
-        if you can't find it, check your spam or junk
-        folder and mark it as "not spam".</p>
+      <p>look out for a "confirm your subscription" message.
+      if you can't find it, check your spam or junk
+      folder and mark it as "not spam".</p>
 
-        <p>click "confirm your subscription"</p>
+      <p>click "confirm your subscription"</p>
 
-        <button type="button" class="dispatch-ok">
-          okay
-        </button>
-      `;
+      <button type="button" class="dispatch-ok">
+        okay
+      </button>
+    `;
 
-    } else {
+  } else if (status === "true") {
 
-      content.innerHTML = `
-        <h3>you're in!</h3>
+    content.innerHTML = `
+      <h3>you're in!</h3>
 
-        <p>thanks for your subscription.</p>
+      <p>thanks for your subscription.</p>
 
-        <p>talk soon. xoxoxo</p>
+      <p>talk soon. xoxoxo</p>
 
-        <button type="button" class="dispatch-ok">
-          okay
-        </button>
-      `;
+      <button type="button" class="dispatch-ok">
+        okay
+      </button>
+    `;
 
-    }
+  } else {
 
-    // DISPLAY WINDOW ON DESKTOP AND MOBILE
-
-    newsletterWindow.classList.add("subscription-return");
-
-    document.body.appendChild(newsletterWindow);
-
-    // CLOSE WINDOW WHEN OKAY IS CLICKED
-
-    content.querySelector(".dispatch-ok")
-      .addEventListener("click", () => {
-
-        newsletterWindow.hidden = true;
-
-      });
-
-    // CLEAN UP URL WITHOUT REFRESHING
-
-    subscriptionURL.searchParams.delete("subscribed");
-
-    window.history.replaceState(
-      window.history.state,
-      "",
-      subscriptionURL.href
-    );
+    return;
 
   }
 
+  newsletterWindow.classList.add("subscription-return");
+
+  document.body.appendChild(newsletterWindow);
+
+  newsletterWindow.hidden = false;
+
+  content.querySelector(".dispatch-ok")
+    .addEventListener("click", () => {
+
+      newsletterWindow.hidden = true;
+
+    });
+
 }
+
+// NORMAL SUBSCRIPTION RETURN
+
+if (returningSubscriber) {
+
+  showSubscriptionPopup(subscriptionStatus);
+
+  subscriptionURL.searchParams.delete("subscribed");
+
+  window.history.replaceState(
+    window.history.state,
+    "",
+    subscriptionURL.href
+  );
+
+}
+
+// BACKGROUND SUBSCRIPTION RETURN
+
+window.addEventListener("message", event => {
+
+  const frame =
+    document.getElementById("dispatch-submit-frame");
+
+  if (
+    event.origin !== window.location.origin ||
+    !frame ||
+    event.source !== frame.contentWindow
+  ) return;
+
+  if (event.data?.type !== "dispatch-subscription") return;
+
+  const status = event.data.status;
+
+  if (status !== "pending" && status !== "true") return;
+
+  showSubscriptionPopup(status);
+
+  document.querySelectorAll(".embeddable-buttondown-form")
+    .forEach(form => form.reset());
+
+  try {
+
+    sessionStorage.removeItem("dispatch-source");
+    sessionStorage.removeItem("dispatch-about-scroll");
+
+  } catch (error) {
+    console.warn(error);
+  }
+
+});

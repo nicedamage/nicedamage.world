@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>nice damage dispatch</title>
+</head>
+<body>
+
+<script>
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  const status = params
+    .get("subscribed")
+    ?.split("?")[0];
+
+  if (status === "pending" || status === "true") {
+
+    if (window.parent !== window) {
+
+      window.parent.postMessage(
+        {
+          type: "dispatch-subscription",
+          status: status
+        },
+        window.location.origin
+      );
+
+    } else {
+
+      window.location.replace(
+        "./?subscribed=" + status
+      );
+
+    }
+
+  }
+
+</script>
+
+</body>
+</html>
